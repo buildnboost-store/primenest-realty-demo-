@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>PrimeNest Realty — Luxury Homes in Dallas, TX</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+<style>
+:root{--cream:#faf8f5;--white:#fff;--dark:#1a1a1a;--charcoal:#2d2d2d;--gold:#c9a96e;--gold-light:#e8d5b0;--gray:#6b6b6b;--light-gray:#f0ede8;--border:#e8e2d9;--shadow:0 4px 24px rgba(0,0,0,.08);--shadow-lg:0 12px 48px rgba(0,0,0,.12)}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);overflow-x:hidden}
+nav{position:fixed;top:0;width:100%;z-index:1000;background:rgba(250,248,245,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:72px;transition:box-shadow .3s}
+nav.scrolled{box-shadow:var(--shadow)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;color:var(--dark);text-decoration:none}.logo span{color:var(--gold)}
+.nav-links{display:flex;gap:2.5rem;list-style:none}.nav-links a{text-decoration:none;color:var(--charcoal);font-size:.9rem;font-weight:500;transition:color .2s}.nav-links a:hover{color:var(--gold)}
+.nav-cta{background:var(--dark);color:var(--white);padding:10px 24px;border-radius:4px;text-decoration:none;font-size:.85rem;font-weight:500;transition:all .2s}.nav-cta:hover{background:var(--gold)}
+.hamburger{display:none;flex-direction:column;cursor:pointer;gap:5px}.hamburger span{width:24px;height:2px;background:var(--dark);transition:all .3s}
+.mobile-menu{display:none;position:fixed;top:72px;left:0;width:100%;background:var(--white);z-index:999;padding:2rem;flex-direction:column;gap:1.5rem;box-shadow:var(--shadow-lg)}.mobile-menu.open{display:flex}
+.mobile-menu a{text-decoration:none;color:var(--dark);font-size:1.1rem;font-weight:500;padding:.5rem 0;border-bottom:1px solid var(--border)}
+#hero{min-height:100vh;background:linear-gradient(135deg,#1a1a2e,#16213e 40%,#0f3460);display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 5% 80px;position:relative;overflow:hidden}
+#hero::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1600&q=80') center/cover no-repeat;opacity:.18}
+.hero-content{position:relative;z-index:1;max-width:750px}
+.hero-badge{display:inline-block;background:rgba(201,169,110,.2);border:1px solid var(--gold);color:var(--gold-light);padding:6px 18px;border-radius:50px;font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:1.8rem}
+.hero-content h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,6vw,5rem);font-weight:600;color:var(--white);line-height:1.1;margin-bottom:1.2rem}.hero-content h1 span{color:var(--gold)}
+.hero-content p{color:rgba(255,255,255,.75);font-size:1.15rem;font-weight:300;margin-bottom:2.5rem;line-height:1.7}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--gold);color:var(--dark);padding:14px 32px;border-radius:4px;text-decoration:none;font-weight:600;font-size:.95rem;transition:all .25s;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;display:inline-block}
+.btn-primary:hover{background:#b8924a;transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--white);padding:14px 32px;border-radius:4px;text-decoration:none;font-weight:500;font-size:.95rem;border:1px solid rgba(255,255,255,.4);transition:all .25s;display:inline-block}
+.btn-outline:hover{background:rgba(255,255,255,.1)}
+.hero-stats{display:flex;gap:3rem;justify-content:center;margin-top:4rem}
+.stat{text-align:center}.stat-num{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--gold)}.stat-label{color:rgba(255,255,255,.6);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+section{padding:100px 5%}
+.section-label{font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.8rem}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3rem);font-weight:600;color:var(--dark);line-height:1.2}
+.section-subtitle{color:var(--gray);font-size:1rem;line-height:1.7;max-width:520px;margin-top:.8rem}.section-header{margin-bottom:3.5rem}
+#properties{background:var(--white)}
+.properties-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.property-card{background:var(--white);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);transition:all .3s;border:1px solid var(--border)}
+.property-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.property-img-wrap{overflow:hidden;position:relative;height:220px}
+.property-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.property-card:hover .property-img{transform:scale(1.04)}
+.property-badge{position:absolute;top:14px;left:14px;background:var(--gold);color:var(--white);padding:4px 12px;border-radius:4px;font-size:.75rem;font-weight:600;letter-spacing:.05em}
+.property-body{padding:1.4rem}
+.property-price{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;color:var(--dark);margin-bottom:.3rem}
+.property-address{color:var(--gray);font-size:.88rem;margin-bottom:1rem}
+.property-features{display:flex;gap:1rem;color:var(--gray);font-size:.83rem;padding:1rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:1rem;flex-wrap:wrap}
+.property-features span{display:flex;align-items:center;gap:.4rem}.property-features i{color:var(--gold)}
+.btn-details{width:100%;padding:11px;background:transparent;border:1.5px solid var(--dark);border-radius:4px;font-size:.88rem;font-weight:600;cursor:pointer;transition:all .2s;color:var(--dark);font-family:'DM Sans',sans-serif}
+.btn-details:hover{background:var(--dark);color:var(--white)}
+#why{background:var(--cream)}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.why-card{background:var(--white);padding:2.5rem 2rem;border-radius:12px;border:1px solid var(--border);transition:all .3s}
+.why-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.why-icon{width:52px;height:52px;background:linear-gradient(135deg,var(--gold),#b8924a);border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:1.4rem}
+.why-icon i{color:var(--white);font-size:1.3rem}
+.why-card h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;margin-bottom:.8rem}
+.why-card p{color:var(--gray);font-size:.92rem;line-height:1.7}
+#services{background:var(--dark)}
+#services .section-title{color:var(--white)}#services .section-label{color:var(--gold)}#services .section-subtitle{color:rgba(255,255,255,.6)}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.service-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:2.5rem 2rem;transition:all .3s}
+.service-card:hover{background:rgba(201,169,110,.1);border-color:var(--gold);transform:translateY(-4px)}
+.service-num{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:700;color:rgba(201,169,110,.3);line-height:1;margin-bottom:1rem}
+.service-card h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--white);margin-bottom:.8rem}
+.service-card p{color:rgba(255,255,255,.6);font-size:.9rem;line-height:1.7;margin-bottom:1.5rem}
+.btn-service{background:transparent;border:1px solid var(--gold);color:var(--gold);padding:11px 24px;border-radius:4px;font-size:.85rem;font-weight:600;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif}
+.btn-service:hover{background:var(--gold);color:var(--dark)}
+#testimonials{background:var(--light-gray)}
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.testimonial-card{background:var(--white);padding:2.2rem;border-radius:12px;box-shadow:var(--shadow);border:1px solid var(--border)}
+.quote-icon{font-size:3rem;color:var(--gold-light);font-family:Georgia,serif;line-height:1;margin-bottom:.5rem}
+.testimonial-text{color:var(--charcoal);font-size:.95rem;line-height:1.75;margin-bottom:1.5rem;font-style:italic}
+.testimonial-author{display:flex;align-items:center;gap:.8rem}
+.author-avatar{width:44px;height:44px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:var(--white);flex-shrink:0}
+.author-name{font-weight:600;font-size:.9rem}.author-location{color:var(--gray);font-size:.8rem}
+.stars{color:var(--gold);font-size:.85rem;margin-bottom:.3rem}
+#contact{background:var(--white)}
+.contact-wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:4rem;align-items:start}
+.contact-info h2{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:600;margin-bottom:1rem}
+.contact-info p{color:var(--gray);line-height:1.8;margin-bottom:2rem}
+.contact-detail{display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem}
+.contact-detail-icon{width:44px;height:44px;background:var(--light-gray);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:1rem;flex-shrink:0}
+.contact-detail-text strong{display:block;font-size:.85rem;color:var(--dark)}.contact-detail-text span{color:var(--gray);font-size:.85rem}
+.contact-form{background:var(--cream);padding:2.5rem;border-radius:16px;border:1px solid var(--border)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-group{margin-bottom:1rem}
+.form-group label{display:block;font-size:.82rem;font-weight:600;color:var(--charcoal);margin-bottom:.4rem;letter-spacing:.03em}
+.form-group input,.form-group textarea{width:100%;padding:12px 16px;border:1.5px solid var(--border);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.9rem;background:var(--white);color:var(--dark);transition:border-color .2s;outline:none}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--gold)}
+.form-group textarea{resize:vertical;min-height:120px}
+.btn-submit{width:100%;padding:14px;background:var(--dark);color:var(--white);border:none;border-radius:8px;font-size:.95rem;font-weight:600;cursor:pointer;transition:all .25s;font-family:'DM Sans',sans-serif}
+.btn-submit:hover{background:var(--gold)}
+footer{background:#111;color:rgba(255,255,255,.7);padding:60px 5% 30px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-brand p{font-size:.88rem;line-height:1.7;color:rgba(255,255,255,.5);margin-top:1rem}
+.footer-col h4{color:var(--white);font-size:.9rem;font-weight:600;margin-bottom:1.2rem}
+.footer-col ul{list-style:none}.footer-col ul li{margin-bottom:.6rem}
+.footer-col ul li a{color:rgba(255,255,255,.5);text-decoration:none;font-size:.88rem;transition:color .2s}.footer-col ul li a:hover{color:var(--gold)}
+.social-icons{display:flex;gap:.8rem;margin-top:1.2rem}
+.social-icons a{width:36px;height:36px;background:rgba(255,255,255,.1);border-radius:8px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.6);font-size:.9rem;transition:all .2s;text-decoration:none}
+.social-icons a:hover{background:var(--gold);color:var(--white)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+.footer-bottom p{font-size:.82rem;color:rgba(255,255,255,.35)}
+.watermark{text-align:center;margin-top:1rem;font-size:.78rem;color:rgba(255,255,255,.25)}
+.watermark a{color:rgba(201,169,110,.5);text-decoration:none}.watermark a:hover{color:var(--gold)}
+.call-btn{position:fixed;bottom:2rem;right:2rem;z-index:999;background:#25d366;color:var(--white);padding:14px 22px;border-radius:50px;display:flex;align-items:center;gap:.6rem;text-decoration:none;font-weight:600;font-size:.9rem;box-shadow:0 6px 24px rgba(37,211,102,.4);transition:all .25s;animation:pulse 2s infinite}
+.call-btn:hover{transform:translateY(-3px)}.call-btn i{font-size:1.1rem}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:2000;align-items:center;justify-content:center;padding:1rem}
+.modal-overlay.open{display:flex}
+.modal{background:var(--white);border-radius:16px;max-width:580px;width:100%;overflow:hidden;animation:modalIn .3s ease;max-height:92vh;overflow-y:auto}
+.modal-img{width:100%;height:260px;object-fit:cover;display:block}
+.modal-header{display:flex;justify-content:space-between;align-items:flex-start;padding:1.5rem 2rem .5rem}
+.modal-price{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--gold)}
+.modal-address{color:var(--gray);margin-top:.3rem;font-size:.9rem}
+.modal-close{background:none;border:none;font-size:1.8rem;cursor:pointer;color:var(--gray);line-height:1;padding:0}
+.modal-body{padding:0 2rem 2rem}
+.modal-features{display:flex;gap:1.2rem;padding:1rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:1.2rem;flex-wrap:wrap}
+.modal-features span{display:flex;align-items:center;gap:.5rem;font-size:.88rem;color:var(--charcoal)}
+.modal-features i{color:var(--gold)}
+.modal-desc{color:var(--gray);font-size:.9rem;line-height:1.75;margin-bottom:1.5rem}
+.modal-close-btn{width:100%;padding:13px;background:var(--dark);color:var(--white);border:none;border-radius:8px;font-size:.9rem;font-weight:600;cursor:pointer;transition:background .2s;font-family:'DM Sans',sans-serif}
+.modal-close-btn:hover{background:var(--gold)}
+.popup-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:3000;align-items:center;justify-content:center}
+.popup-overlay.open{display:flex}
+.popup-box{background:var(--white);border-radius:16px;padding:3rem 2.5rem;max-width:400px;width:90%;text-align:center;animation:modalIn .3s ease;box-shadow:var(--shadow-lg)}
+.popup-icon{width:70px;height:70px;background:#d4edda;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;font-size:2.2rem;color:#28a745}
+.popup-box h3{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:600;margin-bottom:.8rem;color:var(--dark)}
+.popup-box p{color:var(--gray);line-height:1.7;margin-bottom:1.8rem}
+.popup-close{background:var(--dark);color:var(--white);border:none;padding:12px 36px;border-radius:8px;font-size:.95rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background .2s}
+.popup-close:hover{background:var(--gold)}
+@keyframes pulse{0%,100%{box-shadow:0 6px 24px rgba(37,211,102,.4)}50%{box-shadow:0 6px 32px rgba(37,211,102,.7)}}
+@keyframes modalIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+@media(max-width:1024px){.properties-grid,.why-grid,.services-grid,.testimonials-grid{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:1fr 1fr}.contact-wrap{grid-template-columns:1fr}}
+@media(max-width:768px){.nav-links,.nav-cta{display:none}.hamburger{display:flex}.properties-grid,.why-grid,.services-grid,.testimonials-grid{grid-template-columns:1fr}.hero-stats{gap:1.5rem}.form-row{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}.footer-bottom{flex-direction:column;text-align:center}section{padding:70px 5%}}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="#hero" class="logo">Prime<span>Nest</span> Realty</a>
+  <ul class="nav-links">
+    <li><a href="#properties">Properties</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get In Touch</a>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#properties" onclick="closeMenu()">Properties</a>
+  <a href="#why" onclick="closeMenu()">Why Us</a>
+  <a href="#services" onclick="closeMenu()">Services</a>
+  <a href="#testimonials" onclick="closeMenu()">Reviews</a>
+  <a href="#contact" onclick="closeMenu()">Get In Touch</a>
+</div>
+
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-badge">✦ Dallas, Texas Premier Brokerage</div>
+    <h1>Find Your Dream<br/>Home in <span>Dallas</span></h1>
+    <p>Luxury living starts with the right address.<br/>Let PrimeNest guide you home.</p>
+    <div class="hero-btns">
+      <a href="#properties" class="btn-primary">View Properties</a>
+      <a href="#contact" class="btn-outline">Schedule Consultation</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Homes Sold</div></div>
+      <div class="stat"><div class="stat-num">$2B+</div><div class="stat-label">In Sales</div></div>
+      <div class="stat"><div class="stat-num">12+</div><div class="stat-label">Years in Dallas</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="properties">
+  <div class="section-header">
+    <div class="section-label">Featured Listings</div>
+    <h2 class="section-title">Curated Properties in Dallas</h2>
+    <p class="section-subtitle">Handpicked luxury homes across Dallas's most sought-after neighborhoods.</p>
+  </div>
+  <div class="properties-grid">
+
+    <div class="property-card">
+      <div class="property-img-wrap">
+        <img class="property-img" src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=600&q=80" alt="Beverly Dr" onerror="this.src='https://placehold.co/600x400/1a1a1a/c9a96e?text=🏡+Luxury+Home'"/>
+        <div class="property-badge">For Sale</div>
+      </div>
+      <div class="property-body">
+        <div class="property-price">$1,250,000</div>
+        <div class="property-address">📍 4821 Beverly Dr, Dallas, TX 75209</div>
+        <div class="property-features">
+          <span><i class="fas fa-bed"></i> 5 Beds</span>
+          <span><i class="fas fa-bath"></i> 4 Baths</span>
+          <span><i class="fas fa-ruler-combined"></i> 4,820 sq ft</span>
+        </div>
+        <button class="btn-details" onclick="openModal(0)">View Details</button>
+      </div>
+    </div>
+
+    <div class="property-card">
+      <div class="property-img-wrap">
+        <img class="property-img" src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=600&q=80" alt="Maple Ave" onerror="this.src='https://placehold.co/600x400/1a1a1a/c9a96e?text=🏡+Luxury+Home'"/>
+        <div class="property-badge">New Listing</div>
+      </div>
+      <div class="property-body">
+        <div class="property-price">$875,000</div>
+        <div class="property-address">📍 2103 Maple Ave, Dallas, TX 75201</div>
+        <div class="property-features">
+          <span><i class="fas fa-bed"></i> 4 Beds</span>
+          <span><i class="fas fa-bath"></i> 3 Baths</span>
+          <span><i class="fas fa-ruler-combined"></i> 3,450 sq ft</span>
+        </div>
+        <button class="btn-details" onclick="openModal(1)">View Details</button>
+      </div>
+    </div>
+
+    <div class="property-card">
+      <div class="property-img-wrap">
+        <img class="property-img" src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&q=80" alt="Preston Rd" onerror="this.src='https://placehold.co/600x400/1a1a1a/c9a96e?text=🏡+Luxury+Home'"/>
+        <div class="property-badge">Featured</div>
+      </div>
+      <div class="property-body">
+        <div class="property-price">$2,100,000</div>
+        <div class="property-address">📍 9104 Preston Rd, Dallas, TX 75225</div>
+        <div class="property-features">
+          <span><i class="fas fa-bed"></i> 6 Beds</span>
+          <span><i class="fas fa-bath"></i> 5 Baths</span>
+          <span><i class="fas fa-ruler-combined"></i> 6,200 sq ft</span>
+        </div>
+        <button class="btn-details" onclick="openModal(2)">View Details</button>
+      </div>
+    </div>
+
+    <div class="property-card">
+      <div class="property-img-wrap">
+        <img class="property-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Lakewood Blvd" onerror="this.src='https://placehold.co/600x400/1a1a1a/c9a96e?text=🏡+Luxury+Home'"/>
+        <div class="property-badge">For Sale</div>
+      </div>
+      <div class="property-body">
+        <div class="property-price">$645,000</div>
+        <div class="property-address">📍 517 Lakewood Blvd, Dallas, TX 75214</div>
+        <div class="property-features">
+          <span><i class="fas fa-bed"></i> 3 Beds</span>
+          <span><i class="fas fa-bath"></i> 2 Baths</span>
+          <span><i class="fas fa-ruler-combined"></i> 2,180 sq ft</span>
+        </div>
+        <button class="btn-details" onclick="openModal(3)">View Details</button>
+      </div>
+    </div>
+
+    <div class="property-card">
+      <div class="property-img-wrap">
+        <img class="property-img" src="https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?w=600&q=80" alt="Turtle Creek" onerror="this.src='https://placehold.co/600x400/1a1a1a/c9a96e?text=🏡+Luxury+Home'"/>
+        <div class="property-badge">Price Reduced</div>
+      </div>
+      <div class="property-body">
+        <div class="property-price">$1,575,000</div>
+        <div class="property-address">📍 3312 Turtle Creek Blvd, Dallas, TX 75219</div>
+        <div class="property-features">
+          <span><i class="fas fa-bed"></i> 4 Beds</span>
+          <span><i class="fas fa-bath"></i> 4 Baths</span>
+          <span><i class="fas fa-ruler-combined"></i> 4,100 sq ft</span>
+        </div>
+        <button class="btn-details" onclick="openModal(4)">View Details</button>
+      </div>
+    </div>
+
+    <div class="property-card">
+      <div class="property-img-wrap">
+        <img class="property-img" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80" alt="Strait Lane" onerror="this.src='https://placehold.co/600x400/1a1a1a/c9a96e?text=🏡+Luxury+Home'"/>
+        <div class="property-badge">Just Listed</div>
+      </div>
+      <div class="property-body">
+        <div class="property-price">$3,400,000</div>
+        <div class="property-address">📍 8200 Strait Lane, Dallas, TX 75225</div>
+        <div class="property-features">
+          <span><i class="fas fa-bed"></i> 7 Beds</span>
+          <span><i class="fas fa-bath"></i> 7 Baths</span>
+          <span><i class="fas fa-ruler-combined"></i> 8,950 sq ft</span>
+        </div>
+        <button class="btn-details" onclick="openModal(5)">View Details</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="why">
+  <div class="section-header">
+    <div class="section-label">Why PrimeNest</div>
+    <h2 class="section-title">The PrimeNest Difference</h2>
+    <p class="section-subtitle">We combine local expertise with exceptional service to deliver results you can trust.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon"><i class="fas fa-medal"></i></div>
+      <h3>Trusted Local Experts</h3>
+      <p>Over a decade of deep-rooted experience in the Dallas real estate market. We know every neighborhood, every street, and every opportunity.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon"><i class="fas fa-route"></i></div>
+      <h3>Seamless Buying Process</h3>
+      <p>From your first showing to closing day, we handle every detail. Our streamlined process takes the stress out of buying your dream home.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon"><i class="fas fa-headset"></i></div>
+      <h3>24/7 Client Support</h3>
+      <p>Real estate doesn't follow a 9-to-5 schedule, and neither do we. Our dedicated team is available around the clock to answer your questions.</p>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="section-header">
+    <div class="section-label">What We Offer</div>
+    <h2 class="section-title">Our Services</h2>
+    <p class="section-subtitle">Comprehensive real estate solutions tailored to your unique needs and goals.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <h3>Buy a Home</h3>
+      <p>Find your perfect property with our curated listings and expert guidance through every step of the purchase process.</p>
+      <button class="btn-service" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Started →</button>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <h3>Sell Your Property</h3>
+      <p>Maximize your home's value with our proven marketing strategies, professional staging, and vast buyer network.</p>
+      <button class="btn-service" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">List Your Home →</button>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <h3>Investment Consulting</h3>
+      <p>Build long-term wealth through strategic real estate investments. Our analysts identify high-yield opportunities in the Dallas market.</p>
+      <button class="btn-service" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Consult Us →</button>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials">
+  <div class="section-header">
+    <div class="section-label">Client Stories</div>
+    <h2 class="section-title">What Our Clients Say</h2>
+    <p class="section-subtitle">Real experiences from real families who found their dream homes with PrimeNest.</p>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="quote-icon">"</div>
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">PrimeNest made buying our first home in Dallas an absolute dream. They were patient, knowledgeable, and always available. We closed in under 30 days!</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">JM</div>
+        <div><div class="author-name">James & Megan Torres</div><div class="author-location">Uptown Dallas, TX</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="quote-icon">"</div>
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">We sold our Highland Park home for $120K over asking price. The PrimeNest team's market knowledge and negotiation skills are second to none!</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">RC</div>
+        <div><div class="author-name">Robert & Claire Henderson</div><div class="author-location">Highland Park, TX</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="quote-icon">"</div>
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">As an investor, I've worked with many brokerages. PrimeNest stands out for their data-driven approach and deep local expertise. My portfolio has grown significantly!</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">DK</div>
+        <div><div class="author-name">David Kim</div><div class="author-location">Preston Hollow, TX</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="contact-info">
+      <div class="section-label">Get In Touch</div>
+      <h2>Let's Find Your Perfect Home</h2>
+      <p>Whether you're buying, selling, or investing, our team is ready to help. Schedule a free consultation today.</p>
+      <div class="contact-detail">
+        <div class="contact-detail-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <div class="contact-detail-text"><strong>Office Address</strong><span>3200 McKinney Ave, Suite 400, Dallas, TX 75204</span></div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon"><i class="fas fa-phone"></i></div>
+        <div class="contact-detail-text"><strong>Phone</strong><span>+1 (214) 555-7823</span></div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon"><i class="fas fa-envelope"></i></div>
+        <div class="contact-detail-text"><strong>Email</strong><span>hello@primenestrealty.com</span></div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon"><i class="fas fa-clock"></i></div>
+        <div class="contact-detail-text"><strong>Hours</strong><span>Mon–Sat: 8AM–8PM | Sun: 10AM–5PM</span></div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;margin-bottom:1.5rem;">Schedule a Free Consultation</h3>
+      <form id="contactForm" onsubmit="submitForm(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" placeholder="John Smith" required/>
+          </div>
+          <div class="form-group">
+            <label>Email Address *</label>
+            <input type="email" placeholder="john@email.com" required/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+1 (214) 555-0000"/>
+        </div>
+        <div class="form-group">
+          <label>Message *</label>
+          <textarea placeholder="Tell us about your dream home or property needs..." required></textarea>
+        </div>
+        <button type="submit" class="btn-submit" id="submitBtn">Send Message →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#hero" class="logo" style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;text-decoration:none;">Prime<span>Nest</span> Realty</a>
+      <p>Dallas's premier luxury real estate brokerage. Helping families find their perfect home since 2012.</p>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#properties">Featured Properties</a></li>
+        <li><a href="#why">Why Choose Us</a></li>
+        <li><a href="#services">Our Services</a></li>
+        <li><a href="#testimonials">Client Reviews</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#contact">Buy a Home</a></li>
+        <li><a href="#contact">Sell Your Property</a></li>
+        <li><a href="#contact">Investment Consulting</a></li>
+        <li><a href="#contact">Property Valuation</a></li>
+        <li><a href="#contact">Market Analysis</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">3200 McKinney Ave, Suite 400</a></li>
+        <li><a href="#">Dallas, TX 75204</a></li>
+        <li><a href="tel:+12145557823">+1 (214) 555-7823</a></li>
+        <li><a href="#">hello@primenestrealty.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 PrimeNest Realty. All rights reserved.</p>
+    <p>Licensed Real Estate Brokerage — Dallas, Texas</p>
+  </div>
+  <div class="watermark">Demo website created by <a href="https://buildnboost.store" target="_blank">Build N Boost</a> — buildnboost.store</div>
+</footer>
+
+<a href="tel:+12145557823" class="call-btn"><i class="fas fa-phone"></i> Call Now</a>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modal">
+    <img id="modalImg" src="" alt="" class="modal-img"/>
+    <div class="modal-header">
+      <div>
+        <div class="modal-price" id="modalPrice"></div>
+        <div class="modal-address" id="modalAddress"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-features" id="modalFeatures"></div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <button class="modal-close-btn" onclick="closeModal()">Close Details</button>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS POPUP -->
+<div class="popup-overlay" id="popupOverlay">
+  <div class="popup-box">
+    <div class="popup-icon">✓</div>
+    <h3>Message Sent!</h3>
+    <p>Thank you for contacting PrimeNest Realty.<br/><br/><strong>We will reach you within 24 hours.</strong></p>
+    <button class="popup-close" onclick="document.getElementById('popupOverlay').classList.remove('open')">OK, Got It!</button>
+  </div>
+</div>
+
+<script>
+var properties = [
+  {
+    img: 'https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=600&q=80',
+    price: '$1,250,000', address: '4821 Beverly Dr, Dallas, TX 75209',
+    beds: 5, baths: 4, sqft: '4,820', garage: '3-Car Garage', pool: 'Yes', year: '2019',
+    desc: 'Stunning modern estate in the heart of University Park. Features soaring ceilings, chef\'s kitchen with Sub-Zero appliances, resort-style pool, and a 3-car garage. Recently renovated with premium finishes throughout. Smart home automation included.'
+  },
+  {
+    img: 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=600&q=80',
+    price: '$875,000', address: '2103 Maple Ave, Dallas, TX 75201',
+    beds: 4, baths: 3, sqft: '3,450', garage: '2-Car Garage', pool: 'No', year: '2017',
+    desc: 'Elegant traditional home in sought-after Uptown Dallas. Open floor plan with hardwood floors, gourmet kitchen, and private backyard oasis. Walking distance to premier restaurants and parks. Excellent school district.'
+  },
+  {
+    img: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&q=80',
+    price: '$2,100,000', address: '9104 Preston Rd, Dallas, TX 75225',
+    beds: 6, baths: 5, sqft: '6,200', garage: '4-Car Garage', pool: 'Yes', year: '2021',
+    desc: 'Magnificent Preston Hollow estate on a sprawling 1-acre lot. Grand foyer, formal dining room, home theater, wine cellar, and a spectacular outdoor entertaining area with heated pool and spa. Private guest house included.'
+  },
+  {
+    img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80',
+    price: '$645,000', address: '517 Lakewood Blvd, Dallas, TX 75214',
+    beds: 3, baths: 2, sqft: '2,180', garage: '1-Car Garage', pool: 'No', year: '2015',
+    desc: 'Charming craftsman bungalow in historic Lakewood Heights. Original hardwood floors, updated chef\'s kitchen, large covered porch, and a beautifully landscaped backyard. Walkable neighborhood with vibrant community feel.'
+  },
+  {
+    img: 'https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?w=600&q=80',
+    price: '$1,575,000', address: '3312 Turtle Creek Blvd, Dallas, TX 75219',
+    beds: 4, baths: 4, sqft: '4,100', garage: '2-Car Garage', pool: 'Yes', year: '2020',
+    desc: 'Sophisticated contemporary home along Turtle Creek. Floor-to-ceiling windows, luxury finishes, chef\'s kitchen with Gaggenau appliances, and a stunning rooftop terrace with city views. Private elevator access.'
+  },
+  {
+    img: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80',
+    price: '$3,400,000', address: '8200 Strait Lane, Dallas, TX 75225',
+    beds: 7, baths: 7, sqft: '8,950', garage: '12-Car Garage', pool: 'Yes', year: '2022',
+    desc: 'Ultra-luxury compound in the exclusive Strait Lane corridor. Full smart home automation, 12-car garage, indoor basketball court, resort-style pool with waterfall, home gym, and a private guest house. A true Dallas masterpiece.'
+  }
+];
+
+function openModal(i) {
+  var p = properties[i];
+  document.getElementById('modalImg').src = p.img;
+  document.getElementById('modalImg').onerror = function() { this.src = 'https://placehold.co/600x260/1a1a1a/c9a96e?text=Luxury+Home'; };
+  document.getElementById('modalPrice').textContent = p.price;
+  document.getElementById('modalAddress').textContent = p.address;
+  document.getElementById('modalFeatures').innerHTML =
+    '<span><i class="fas fa-bed"></i> ' + p.beds + ' Bedrooms</span>' +
+    '<span><i class="fas fa-bath"></i> ' + p.baths + ' Bathrooms</span>' +
+    '<span><i class="fas fa-ruler-combined"></i> ' + p.sqft + ' sq ft</span>' +
+    '<span><i class="fas fa-car"></i> ' + p.garage + '</span>' +
+    '<span><i class="fas fa-swimming-pool"></i> Pool: ' + p.pool + '</span>' +
+    '<span><i class="fas fa-calendar-alt"></i> Built: ' + p.year + '</span>';
+  document.getElementById('modalDesc').textContent = p.desc;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('modalOverlay')) { closeModal(); }
+}
+
+function submitForm(e) {
+  e.preventDefault();
+  var btn = document.getElementById('submitBtn');
+  btn.textContent = 'Sending...';
+  btn.disabled = true;
+  setTimeout(function() {
+    btn.textContent = 'Send Message →';
+    btn.disabled = false;
+    document.getElementById('contactForm').reset();
+    document.getElementById('popupOverlay').classList.add('open');
+  }, 1000);
+}
+
+function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+function closeMenu() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+window.addEventListener('scroll', function() {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+});
+</script>
+</body>
+</html>
